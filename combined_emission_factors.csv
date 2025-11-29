@@ -1,0 +1,197 @@
+sheet,activity,vehicle_type,unit,fuel,kg_co2e_per_unit,kg_co2e_per_km
+Business travel,Bus,Average local bus,passenger.km,Diesel,0.10385,0.10385
+Business travel,Bus,Coach,passenger.km,Diesel,0.02776,0.02776
+Business travel,Bus,Local London bus,passenger.km,Diesel,0.06875,0.06875
+Business travel,Bus,Local bus (not London),passenger.km,Diesel,0.12525,0.12525
+Business travel,Cars (by market segment),Dual purpose 4X4,km,Diesel,0.19973,0.19973
+Business travel,Cars (by market segment),Dual purpose 4X4,miles,Diesel,0.32145,0.199739769744691
+Business travel,Cars (by market segment),Executive,km,Diesel,0.17088,0.17088
+Business travel,Cars (by market segment),Executive,miles,Diesel,0.27501,0.17088329157718918
+Business travel,Cars (by market segment),Lower medium,km,Diesel,0.14517,0.14517
+Business travel,Cars (by market segment),Lower medium,miles,Diesel,0.23363,0.14517095164240834
+Business travel,Cars (by market segment),Luxury,km,Diesel,0.20632,0.20632
+Business travel,Cars (by market segment),Luxury,miles,Diesel,0.33205,0.20632630438240673
+Business travel,Cars (by market segment),MPV,km,Diesel,0.18072,0.18072
+Business travel,Cars (by market segment),MPV,miles,Diesel,0.29085,0.18072581126222856
+Business travel,Cars (by market segment),Mini,km,Diesel,0.10996,0.10996
+Business travel,Cars (by market segment),Mini,miles,Diesel,0.17696,0.10995784617831862
+Business travel,Cars (by market segment),Sports,km,Diesel,0.17323,0.17323
+Business travel,Cars (by market segment),Sports,miles,Diesel,0.27879,0.17323207468384633
+Business travel,Cars (by market segment),Supermini,km,Diesel,0.13452,0.13452
+Business travel,Cars (by market segment),Supermini,miles,Diesel,0.21649,0.13452064940746042
+Business travel,Cars (by market segment),Upper medium,km,Diesel,0.16194,0.16194
+Business travel,Cars (by market segment),Upper medium,miles,Diesel,0.26063,0.1619479738328163
+Business travel,Cars (by size),Average car,km,Diesel,0.17304,0.17304
+Business travel,Cars (by size),Average car,miles,Diesel,0.27849,0.17304566332617513
+Business travel,Cars (by size),Large car,km,Diesel,0.21007,0.21007
+Business travel,Cars (by size),Large car,miles,Diesel,0.33808,0.21007317267159784
+Business travel,Cars (by size),Medium car,km,Diesel,0.17174,0.17174
+Business travel,Cars (by size),Medium car,miles,Diesel,0.27639,0.17174078382247673
+Business travel,Cars (by size),Small car,km,Diesel,0.1434,0.1434
+Business travel,Cars (by size),Small car,miles,Diesel,0.23078,0.14340004374453194
+Business travel,Motorbike,Average,km,Diesel,0.11367,0.11367
+Business travel,Motorbike,Average,miles,Diesel,0.18294,0.11367364590789786
+Business travel,Motorbike,Large,km,Diesel,0.13252,0.13252
+Business travel,Motorbike,Large,miles,Diesel,0.21326,0.13251362045653384
+Business travel,Motorbike,Medium,km,Diesel,0.10108,0.10108
+Business travel,Motorbike,Medium,miles,Diesel,0.16266,0.10107223812932474
+Business travel,Motorbike,Small,km,Diesel,0.08319,0.08319
+Business travel,Motorbike,Small,miles,Diesel,0.13389,0.08319538892865665
+Business travel,Rail,International rail,passenger.km,Diesel,0.00446,0.00446
+Business travel,Rail,Light rail and tram,passenger.km,Diesel,0.0286,0.0286
+Business travel,Rail,London Underground,passenger.km,Diesel,0.0278,0.0278
+Business travel,Rail,National rail,passenger.km,Diesel,0.03546,0.03546
+Business travel,Taxis,Black cab,km,Diesel,0.30604,0.30604
+Business travel,Taxis,Black cab,passenger.km,Diesel,0.20402,0.20402
+Business travel,Taxis,Regular taxi,km,Diesel,0.20806,0.20806
+Business travel,Taxis,Regular taxi,passenger.km,Diesel,0.14861,0.14861
+Delivery vehicles,HGV (all diesel),All HGVs,km,Diesel,0.65975,0.65975
+Delivery vehicles,HGV (all diesel),All HGVs,miles,Diesel,1.06176,0.6597470770699116
+Delivery vehicles,HGV (all diesel),All artics,km,Diesel,0.64659,0.64659
+Delivery vehicles,HGV (all diesel),All artics,miles,Diesel,1.04057,0.6465802215064026
+Delivery vehicles,HGV (all diesel),All rigids,km,Diesel,0.67912,0.67912
+Delivery vehicles,HGV (all diesel),All rigids,miles,Diesel,1.09292,0.6791090034200269
+Delivery vehicles,HGV (all diesel),Articulated (>3.5 - 33t),km,Diesel,0.62775,0.62775
+Delivery vehicles,HGV (all diesel),Articulated (>3.5 - 33t),miles,Diesel,1.01024,0.6277340332458442
+Delivery vehicles,HGV (all diesel),Articulated (>33t),km,Diesel,0.64734,0.64734
+Delivery vehicles,HGV (all diesel),Articulated (>33t),miles,Diesel,1.04178,0.6473320806490097
+Delivery vehicles,HGV (all diesel),Rigid (>17 tonnes),km,Diesel,0.774,0.774
+Delivery vehicles,HGV (all diesel),Rigid (>17 tonnes),miles,Diesel,1.24562,0.7739923844746679
+Delivery vehicles,HGV (all diesel),Rigid (>3.5 - 7.5 tonnes),km,Diesel,0.46138,0.46138
+Delivery vehicles,HGV (all diesel),Rigid (>3.5 - 7.5 tonnes),miles,Diesel,0.74251,0.4613743239481428
+Delivery vehicles,HGV (all diesel),Rigid (>7.5 tonnes-17 tonnes),km,Diesel,0.55061,0.55061
+Delivery vehicles,HGV (all diesel),Rigid (>7.5 tonnes-17 tonnes),miles,Diesel,0.88612,0.5506094408653464
+Delivery vehicles,HGVs refrigerated (all diesel),All HGVs,km,Diesel,0.77175,0.77175
+Delivery vehicles,HGVs refrigerated (all diesel),All HGVs,miles,Diesel,1.242,0.7717430207587688
+Delivery vehicles,HGVs refrigerated (all diesel),All artics,km,Diesel,0.74715,0.74715
+Delivery vehicles,HGVs refrigerated (all diesel),All artics,miles,Diesel,1.20241,0.7471429352580927
+Delivery vehicles,HGVs refrigerated (all diesel),All rigids,km,Diesel,0.80843,0.80843
+Delivery vehicles,HGVs refrigerated (all diesel),All rigids,miles,Diesel,1.30103,0.8084225622365385
+Delivery vehicles,HGVs refrigerated (all diesel),Articulated (>3.5 - 33t),km,Diesel,0.72566,0.72566
+Delivery vehicles,HGVs refrigerated (all diesel),Articulated (>3.5 - 33t),miles,Diesel,1.16782,0.7256497057186033
+Delivery vehicles,HGVs refrigerated (all diesel),Articulated (>33t),km,Diesel,0.748,0.748
+Delivery vehicles,HGVs refrigerated (all diesel),Articulated (>33t),miles,Diesel,1.20378,0.7479942137914579
+Delivery vehicles,HGVs refrigerated (all diesel),Rigid (>17 tonnes),km,Diesel,0.92128,0.92128
+Delivery vehicles,HGVs refrigerated (all diesel),Rigid (>17 tonnes),miles,Diesel,1.48266,0.9212822118826056
+Delivery vehicles,HGVs refrigerated (all diesel),Rigid (>3.5 - 7.5 tonnes),km,Diesel,0.54937,0.54937
+Delivery vehicles,HGVs refrigerated (all diesel),Rigid (>3.5 - 7.5 tonnes),miles,Diesel,0.88412,0.5493666984808717
+Delivery vehicles,HGVs refrigerated (all diesel),Rigid (>7.5 tonnes-17 tonnes),km,Diesel,0.65559,0.65559
+Delivery vehicles,HGVs refrigerated (all diesel),Rigid (>7.5 tonnes-17 tonnes),miles,Diesel,1.05508,0.6555963175057663
+Delivery vehicles,Vans,Average (up to 3.5 tonnes),km,Diesel,0.25561,0.25561
+Delivery vehicles,Vans,Average (up to 3.5 tonnes),miles,Diesel,0.41138,0.2556196810625945
+Delivery vehicles,Vans,Class I (up to 1.305 tonnes),km,Diesel,0.15738,0.15738
+Delivery vehicles,Vans,Class I (up to 1.305 tonnes),miles,Diesel,0.25329,0.1573871092817943
+Delivery vehicles,Vans,Class II (1.305 to 1.74 tonnes),km,Diesel,0.1926,0.1926
+Delivery vehicles,Vans,Class II (1.305 to 1.74 tonnes),miles,Diesel,0.30996,0.19260021474588404
+Delivery vehicles,Vans,Class III (1.74 to 3.5 tonnes),km,Diesel,0.27878,0.27878
+Delivery vehicles,Vans,Class III (1.74 to 3.5 tonnes),miles,Diesel,0.44866,0.2787843991092022
+Passenger vehicles,Cars (by market segment),Dual purpose 4X4,km,Diesel,0.19973,0.19973
+Passenger vehicles,Cars (by market segment),Dual purpose 4X4,miles,Diesel,0.32145,0.199739769744691
+Passenger vehicles,Cars (by market segment),Executive,km,Diesel,0.17088,0.17088
+Passenger vehicles,Cars (by market segment),Executive,miles,Diesel,0.27501,0.17088329157718918
+Passenger vehicles,Cars (by market segment),Lower medium,km,Diesel,0.14517,0.14517
+Passenger vehicles,Cars (by market segment),Lower medium,miles,Diesel,0.23363,0.14517095164240834
+Passenger vehicles,Cars (by market segment),Luxury,km,Diesel,0.20632,0.20632
+Passenger vehicles,Cars (by market segment),Luxury,miles,Diesel,0.33205,0.20632630438240673
+Passenger vehicles,Cars (by market segment),MPV,km,Diesel,0.18072,0.18072
+Passenger vehicles,Cars (by market segment),MPV,miles,Diesel,0.29085,0.18072581126222856
+Passenger vehicles,Cars (by market segment),Mini,km,Diesel,0.10996,0.10996
+Passenger vehicles,Cars (by market segment),Mini,miles,Diesel,0.17696,0.10995784617831862
+Passenger vehicles,Cars (by market segment),Sports,km,Diesel,0.17323,0.17323
+Passenger vehicles,Cars (by market segment),Sports,miles,Diesel,0.27879,0.17323207468384633
+Passenger vehicles,Cars (by market segment),Supermini,km,Diesel,0.13452,0.13452
+Passenger vehicles,Cars (by market segment),Supermini,miles,Diesel,0.21649,0.13452064940746042
+Passenger vehicles,Cars (by market segment),Upper medium,km,Diesel,0.16194,0.16194
+Passenger vehicles,Cars (by market segment),Upper medium,miles,Diesel,0.26063,0.1619479738328163
+Passenger vehicles,Cars (by size),Average car,km,Diesel,0.17304,0.17304
+Passenger vehicles,Cars (by size),Average car,miles,Diesel,0.27849,0.17304566332617513
+Passenger vehicles,Cars (by size),Large car,km,Diesel,0.21007,0.21007
+Passenger vehicles,Cars (by size),Large car,miles,Diesel,0.33808,0.21007317267159784
+Passenger vehicles,Cars (by size),Medium car,km,Diesel,0.17174,0.17174
+Passenger vehicles,Cars (by size),Medium car,miles,Diesel,0.27639,0.17174078382247673
+Passenger vehicles,Cars (by size),Small car,km,Diesel,0.1434,0.1434
+Passenger vehicles,Cars (by size),Small car,miles,Diesel,0.23078,0.14340004374453194
+Passenger vehicles,Motorbike,Average,km,Diesel,0.11367000000000001,0.11367000000000001
+Passenger vehicles,Motorbike,Average,miles,Diesel,0.18293,0.1136674321959755
+Passenger vehicles,Motorbike,Large,km,Diesel,0.13252,0.13252
+Passenger vehicles,Motorbike,Large,miles,Diesel,0.21325999999999998,0.1325136204565338
+Passenger vehicles,Motorbike,Medium,km,Diesel,0.10107000000000001,0.10107000000000001
+Passenger vehicles,Motorbike,Medium,miles,Diesel,0.16265,0.10106602441740235
+Passenger vehicles,Motorbike,Small,km,Diesel,0.08319,0.08319
+Passenger vehicles,Motorbike,Small,miles,Diesel,0.13388999999999998,0.08319538892865663
+UK electric ev,Cars (by market segment),Dual purpose 4X4,km,Plug-in Hybrid Electric Vehicle,0.01319,0.01319
+UK electric ev,Cars (by market segment),Dual purpose 4X4,miles,Plug-in Hybrid Electric Vehicle,0.02124,0.013197924123120972
+UK electric ev,Cars (by market segment),Executive,km,Plug-in Hybrid Electric Vehicle,0.00793,0.00793
+UK electric ev,Cars (by market segment),Executive,miles,Plug-in Hybrid Electric Vehicle,0.01274,0.007916268989103635
+UK electric ev,Cars (by market segment),Lower medium,km,Plug-in Hybrid Electric Vehicle,0.009,0.009
+UK electric ev,Cars (by market segment),Lower medium,miles,Plug-in Hybrid Electric Vehicle,0.01448,0.008997454863596595
+UK electric ev,Cars (by market segment),Luxury,km,Plug-in Hybrid Electric Vehicle,0.00924,0.00924
+UK electric ev,Cars (by market segment),Luxury,miles,Plug-in Hybrid Electric Vehicle,0.01488,0.00924600334049153
+UK electric ev,Cars (by market segment),MPV,km,Plug-in Hybrid Electric Vehicle,0.01674,0.01674
+UK electric ev,Cars (by market segment),MPV,miles,Plug-in Hybrid Electric Vehicle,0.02695,0.01674595363079615
+UK electric ev,Cars (by market segment),Sports,km,Plug-in Hybrid Electric Vehicle,0.00675,0.00675
+UK electric ev,Cars (by market segment),Sports,miles,Plug-in Hybrid Electric Vehicle,0.01085,0.006741877435775073
+UK electric ev,Cars (by market segment),Supermini,km,Plug-in Hybrid Electric Vehicle,0.02408,0.02408
+UK electric ev,Cars (by market segment),Supermini,miles,Plug-in Hybrid Electric Vehicle,0.03877,0.024090561123041435
+UK electric ev,Cars (by market segment),Upper medium,km,Plug-in Hybrid Electric Vehicle,0.00964,0.00964
+UK electric ev,Cars (by market segment),Upper medium,miles,Plug-in Hybrid Electric Vehicle,0.01553,0.009649894615445796
+UK electric ev,Cars (by size),Average car,km,Plug-in Hybrid Electric Vehicle,0.01171,0.01171
+UK electric ev,Cars (by size),Average car,miles,Plug-in Hybrid Electric Vehicle,0.01885,0.011712846973673743
+UK electric ev,Cars (by size),Large car,km,Plug-in Hybrid Electric Vehicle,0.01266,0.01266
+UK electric ev,Cars (by size),Large car,miles,Plug-in Hybrid Electric Vehicle,0.02037,0.012657331185874492
+UK electric ev,Cars (by size),Medium car,km,Plug-in Hybrid Electric Vehicle,0.00931,0.00931
+UK electric ev,Cars (by size),Medium car,miles,Plug-in Hybrid Electric Vehicle,0.01499,0.009314354171637635
+UK electric ev,Cars (by size),Small car,km,Plug-in Hybrid Electric Vehicle,0.02408,0.02408
+UK electric ev,Cars (by size),Small car,miles,Plug-in Hybrid Electric Vehicle,0.03877,0.024090561123041435
+UK electric ev,Vans,Average (up to 3.5 tonnes),km,Plug-in Hybrid Electric Vehicle,0.01392,0.01392
+UK electric ev,Vans,Average (up to 3.5 tonnes),miles,Plug-in Hybrid Electric Vehicle,0.0224,0.01391871470611628
+UK electric ev,Vans,Average (up to 3.5 tonnes),tonne.km,Plug-in Hybrid Electric Vehicle,0.03527,0.03527
+UK electric ev,Vans,Class III (1.74 to 3.5 tonnes),km,Plug-in Hybrid Electric Vehicle,0.01392,0.01392
+UK electric ev,Vans,Class III (1.74 to 3.5 tonnes),miles,Plug-in Hybrid Electric Vehicle,0.0224,0.01391871470611628
+UK electric ev,Vans,Class III (1.74 to 3.5 tonnes),tonne.km,Plug-in Hybrid Electric Vehicle,0.03527,0.03527
+WTT- pass vehs & travel- land,WTT- bus,Average local bus,passenger.km,Diesel,0.02649,0.02649
+WTT- pass vehs & travel- land,WTT- bus,Coach,passenger.km,Diesel,0.00656,0.00656
+WTT- pass vehs & travel- land,WTT- bus,Local London bus,passenger.km,Diesel,0.01821,0.01821
+WTT- pass vehs & travel- land,WTT- bus,Local bus (not London),passenger.km,Diesel,0.03174,0.03174
+WTT- pass vehs & travel- land,WTT- cars (by market segment),Dual purpose 4X4,km,Diesel,0.0483,0.0483
+WTT- pass vehs & travel- land,WTT- cars (by market segment),Dual purpose 4X4,miles,Diesel,0.07773,0.04829918277260796
+WTT- pass vehs & travel- land,WTT- cars (by market segment),Executive,km,Diesel,0.0415,0.0415
+WTT- pass vehs & travel- land,WTT- cars (by market segment),Executive,miles,Diesel,0.06679,0.04150138192953153
+WTT- pass vehs & travel- land,WTT- cars (by market segment),Lower medium,km,Diesel,0.03482,0.03482
+WTT- pass vehs & travel- land,WTT- cars (by market segment),Lower medium,miles,Diesel,0.05603,0.03481542790105782
+WTT- pass vehs & travel- land,WTT- cars (by market segment),Luxury,km,Diesel,0.05061,0.05061
+WTT- pass vehs & travel- land,WTT- cars (by market segment),Luxury,miles,Diesel,0.08145,0.05061068360773085
+WTT- pass vehs & travel- land,WTT- cars (by market segment),MPV,km,Diesel,0.04335,0.04335
+WTT- pass vehs & travel- land,WTT- cars (by market segment),MPV,miles,Diesel,0.06977,0.04335306808239879
+WTT- pass vehs & travel- land,WTT- cars (by market segment),Mini,km,Diesel,0.02613,0.02613
+WTT- pass vehs & travel- land,WTT- cars (by market segment),Mini,miles,Diesel,0.04205,0.02612865863357989
+WTT- pass vehs & travel- land,WTT- cars (by market segment),Sports,km,Diesel,0.04154,0.04154
+WTT- pass vehs & travel- land,WTT- cars (by market segment),Sports,miles,Diesel,0.06686,0.04154487791298815
+WTT- pass vehs & travel- land,WTT- cars (by market segment),Supermini,km,Diesel,0.03208,0.03208
+WTT- pass vehs & travel- land,WTT- cars (by market segment),Supermini,miles,Diesel,0.05162,0.032075180943291176
+WTT- pass vehs & travel- land,WTT- cars (by market segment),Upper medium,km,Diesel,0.03915,0.03915
+WTT- pass vehs & travel- land,WTT- cars (by market segment),Upper medium,miles,Diesel,0.06301,0.03915259882287441
+WTT- pass vehs & travel- land,WTT- cars (by size),Average car,km,Diesel,0.04146,0.04146
+WTT- pass vehs & travel- land,WTT- cars (by size),Average car,miles,Diesel,0.06673,0.04146409965799729
+WTT- pass vehs & travel- land,WTT- cars (by size),Large car,km,Diesel,0.0507,0.0507
+WTT- pass vehs & travel- land,WTT- cars (by size),Large car,miles,Diesel,0.08159,0.05069767557464407
+WTT- pass vehs & travel- land,WTT- cars (by size),Medium car,km,Diesel,0.04103,0.04103
+WTT- pass vehs & travel- land,WTT- cars (by size),Medium car,miles,Diesel,0.06603,0.04102913982343116
+WTT- pass vehs & travel- land,WTT- cars (by size),Small car,km,Diesel,0.03409,0.03409
+WTT- pass vehs & travel- land,WTT- cars (by size),Small car,miles,Diesel,0.05486,0.03408842360614014
+WTT- pass vehs & travel- land,WTT- motorbike,Average,km,Diesel,0.02956,0.02956
+WTT- pass vehs & travel- land,WTT- motorbike,Average,miles,Diesel,0.04757,0.029558627614729976
+WTT- pass vehs & travel- land,WTT- motorbike,Large,km,Diesel,0.03469,0.03469
+WTT- pass vehs & travel- land,WTT- motorbike,Large,miles,Diesel,0.05583,0.03469115366261035
+WTT- pass vehs & travel- land,WTT- motorbike,Medium,km,Diesel,0.02608,0.02608
+WTT- pass vehs & travel- land,WTT- motorbike,Medium,miles,Diesel,0.04196,0.02607273522627853
+WTT- pass vehs & travel- land,WTT- motorbike,Small,km,Diesel,0.02148,0.02148
+WTT- pass vehs & travel- land,WTT- motorbike,Small,miles,Diesel,0.03457,0.021480802115644633
+WTT- pass vehs & travel- land,WTT- rail,International rail,passenger.km,Diesel,0.00117,0.00117
+WTT- pass vehs & travel- land,WTT- rail,Light rail and tram,passenger.km,Diesel,0.00749,0.00749
+WTT- pass vehs & travel- land,WTT- rail,London Underground,passenger.km,Diesel,0.00728,0.00728
+WTT- pass vehs & travel- land,WTT- rail,National rail,passenger.km,Diesel,0.00897,0.00897
+WTT- pass vehs & travel- land,WTT- taxis,Black cab,km,Diesel,0.07634,0.07634
+WTT- pass vehs & travel- land,WTT- taxis,Black cab,passenger.km,Diesel,0.0509,0.0509
+WTT- pass vehs & travel- land,WTT- taxis,Regular taxi,km,Diesel,0.05176,0.05176
+WTT- pass vehs & travel- land,WTT- taxis,Regular taxi,passenger.km,Diesel,0.03697,0.03697
