@@ -1,14 +1,16 @@
-import { AlertCircle, CheckCircle2, AlertTriangle, Lightbulb, Leaf, Train, Zap, Bike, TreeDeciduous } from "lucide-react";
+import { AlertCircle, CheckCircle2, AlertTriangle, Lightbulb, Leaf, Train, Zap, Bike, TreeDeciduous, TrendingDown, Trees } from "lucide-react";
 import { useMemo } from "react";
+import { CalculationResult } from "@/lib/api";
 
 interface ResultsSectionProps {
   carbonValue: number;
   activity: string;
+  apiResult?: CalculationResult | null;
 }
 
 type FootprintLevel = "low" | "medium" | "high";
 
-const ResultsSection = ({ carbonValue, activity }: ResultsSectionProps) => {
+const ResultsSection = ({ carbonValue, activity, apiResult }: ResultsSectionProps) => {
   const getLevel = (): FootprintLevel => {
     if (carbonValue < 1) return "low";
     if (carbonValue < 5) return "medium";
@@ -47,7 +49,19 @@ const ResultsSection = ({ carbonValue, activity }: ResultsSectionProps) => {
   const config = levelConfig[level];
   const StatusIcon = config.icon;
 
+  // Use API suggestions if available, otherwise fallback to static suggestions
   const suggestions = useMemo(() => {
+    // If we have API suggestions, use them
+    if (apiResult?.suggestions && apiResult.suggestions.length > 0) {
+      return apiResult.suggestions.map((s) => ({
+        icon: getIconForSuggestion(s.icon),
+        title: s.title,
+        description: s.description,
+        savings: s.potential_savings,
+      }));
+    }
+
+    // Fallback to static suggestions
     const baseSuggestions = [
       {
         icon: TreeDeciduous,
@@ -58,59 +72,40 @@ const ResultsSection = ({ carbonValue, activity }: ResultsSectionProps) => {
 
     if (activity === "driving") {
       return [
-        {
-          icon: Train,
-          title: "Use Public Transport",
-          description: "Switch to buses or trains for regular commutes to reduce emissions by up to 50%.",
-        },
-        {
-          icon: Bike,
-          title: "Try Active Travel",
-          description: "Walking or cycling for short trips eliminates carbon emissions entirely.",
-        },
-        {
-          icon: Zap,
-          title: "Consider Electric Vehicles",
-          description: "EVs produce significantly lower emissions, especially in areas with renewable energy.",
-        },
+        { icon: Train, title: "Use Public Transport", description: "Switch to buses or trains for regular commutes to reduce emissions by up to 50%." },
+        { icon: Bike, title: "Try Active Travel", description: "Walking or cycling for short trips eliminates carbon emissions entirely." },
+        { icon: Zap, title: "Consider Electric Vehicles", description: "EVs produce significantly lower emissions, especially in areas with renewable energy." },
         ...baseSuggestions,
       ];
     }
 
     if (activity === "gaming") {
       return [
-        {
-          icon: Zap,
-          title: "Optimize Power Settings",
-          description: "Enable power-saving modes on your console or PC to reduce energy consumption.",
-        },
-        {
-          icon: Leaf,
-          title: "Choose Green Energy",
-          description: "Switch to a renewable energy provider to power your gaming sessions sustainably.",
-        },
+        { icon: Zap, title: "Optimize Power Settings", description: "Enable power-saving modes on your console or PC to reduce energy consumption." },
+        { icon: Leaf, title: "Choose Green Energy", description: "Switch to a renewable energy provider to power your gaming sessions sustainably." },
         ...baseSuggestions,
       ];
     }
 
     if (activity === "ai_generation") {
       return [
-        {
-          icon: Lightbulb,
-          title: "Be Efficient with Prompts",
-          description: "Write clear, specific prompts to reduce the number of generation attempts needed.",
-        },
-        {
-          icon: Leaf,
-          title: "Choose Eco-Friendly AI Services",
-          description: "Some AI providers use renewable energy. Research and support sustainable options.",
-        },
+        { icon: Lightbulb, title: "Be Efficient with Prompts", description: "Write clear, specific prompts to reduce the number of generation attempts needed." },
+        { icon: Leaf, title: "Choose Eco-Friendly AI Services", description: "Some AI providers use renewable energy. Research and support sustainable options." },
         ...baseSuggestions,
       ];
     }
 
     return baseSuggestions;
-  }, [activity]);
+  }, [activity, apiResult]);
+
+  // Helper function to map emoji icons to Lucide icons
+  function getIconForSuggestion(emoji: string) {
+    const iconMap: Record<string, any> = {
+      "🚌": Train, "🚲": Bike, "⚡": Zap, "🌿": Leaf, "🌳": TreeDeciduous, "☁️": Leaf,
+      "📝": Lightbulb, "🔄": Zap, "🌱": Leaf, "🚗": Train,
+    };
+    return iconMap[emoji] || Lightbulb;
+  }
 
   return (
     <div id="results" className="mt-8 space-y-6">
@@ -132,6 +127,35 @@ const ResultsSection = ({ carbonValue, activity }: ResultsSectionProps) => {
           </div>
           <p className="mt-2 text-muted-foreground">{config.description}</p>
         </div>
+
+        {/* Comparison Stats from API */}
+        {apiResult?.comparison && (
+          <div className="mt-6 pt-6 border-t border-border/50">
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4 text-center">
+              {apiResult.comparison.trees_to_offset !== undefined && (
+                <div className="p-3 rounded-lg bg-background/50">
+                  <Trees className="h-5 w-5 mx-auto mb-1 text-green-600" />
+                  <p className="text-lg font-bold text-foreground">{apiResult.comparison.trees_to_offset}</p>
+                  <p className="text-xs text-muted-foreground">Trees to offset</p>
+                </div>
+              )}
+              {apiResult.comparison.annual_estimate !== undefined && (
+                <div className="p-3 rounded-lg bg-background/50">
+                  <TrendingDown className="h-5 w-5 mx-auto mb-1 text-blue-600" />
+                  <p className="text-lg font-bold text-foreground">{apiResult.comparison.annual_estimate} kg</p>
+                  <p className="text-xs text-muted-foreground">Annual estimate</p>
+                </div>
+              )}
+              {apiResult.comparison.equivalent_driving_miles !== undefined && (
+                <div className="p-3 rounded-lg bg-background/50">
+                  <Train className="h-5 w-5 mx-auto mb-1 text-orange-600" />
+                  <p className="text-lg font-bold text-foreground">{apiResult.comparison.equivalent_driving_miles}</p>
+                  <p className="text-xs text-muted-foreground">Equiv. driving miles</p>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
       </div>
 
       {/* AI Suggestions - Only for medium/high */}

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Calculator, Car, Gamepad2, Bot, User, MapPin, Calendar, Fuel, Route } from "lucide-react";
+import { Calculator, Car, Gamepad2, Bot, User, MapPin, Calendar, Fuel, Route, Monitor, Clock } from "lucide-react";
 import { Button } from "./ui/button";
 import { Label } from "./ui/label";
 import { Input } from "./ui/input";
@@ -11,6 +11,7 @@ import {
   SelectValue,
 } from "./ui/select";
 import ResultsSection from "./ResultsSection";
+import { calculateTransportEmissions, calculateGamingEmissions, calculateAIEmissions, CalculationResult } from "@/lib/api";
 
 type Activity = "" | "driving" | "gaming" | "ai_generation";
 
@@ -22,6 +23,10 @@ interface FormData {
   transportMode: string;
   miles: string;
   vehicleType: string;
+  gamingPlatform: string;
+  gamingHours: string;
+  aiType: string;
+  aiRequests: string;
 }
 
 const initialFormData: FormData = {
@@ -32,6 +37,10 @@ const initialFormData: FormData = {
   transportMode: "",
   miles: "",
   vehicleType: "",
+  gamingPlatform: "",
+  gamingHours: "",
+  aiType: "",
+  aiRequests: "",
 };
 
 const locations = [
@@ -47,7 +56,19 @@ const locations = [
 ];
 
 const transportModes = ["Car", "Bus", "Taxi", "Train", "Bicycle", "Motorbike"];
-const vehicleTypes = ["Petrol", "Diesel", "Electricity"];
+const vehicleTypes = ["Petrol", "Diesel", "Electricity", "Hybrid"];
+const gamingPlatforms = [
+  { value: "console", label: "Console (PlayStation/Xbox)" },
+  { value: "pc_gaming", label: "Gaming PC" },
+  { value: "cloud_gaming", label: "Cloud Gaming" },
+  { value: "mobile", label: "Mobile Gaming" },
+];
+const aiTypes = [
+  { value: "text_generation", label: "Text Generation (ChatGPT, etc.)" },
+  { value: "image_generation", label: "Image Generation (DALL-E, Midjourney)" },
+  { value: "video_generation", label: "Video Generation" },
+  { value: "voice_generation", label: "Voice/Audio Generation" },
+];
 const ageRanges = ["0-17", "18-24", "25-32", "33-40", "40-50", "50-60", "60+"];
 const genders = ["Male", "Female"];
 
@@ -56,6 +77,8 @@ const CalculatorSection = () => {
   const [showResults, setShowResults] = useState(false);
   const [carbonResult, setCarbonResult] = useState<number>(0);
   const [isCalculating, setIsCalculating] = useState(false);
+  const [apiResult, setApiResult] = useState<CalculationResult | null>(null);
+  const [apiError, setApiError] = useState<string | null>(null);
 
   // Reset fields when activity changes
   useEffect(() => {
@@ -64,11 +87,14 @@ const CalculatorSection = () => {
       activity: prev.activity,
     }));
     setShowResults(false);
+    setApiResult(null);
+    setApiError(null);
   }, [formData.activity]);
 
   const handleActivityChange = (value: Activity) => {
     setFormData({ ...initialFormData, activity: value });
     setShowResults(false);
+    setApiResult(null);
   };
 
   const updateField = (field: keyof FormData, value: string) => {
@@ -92,60 +118,87 @@ const CalculatorSection = () => {
       }
     }
 
+    if (formData.activity === "gaming") {
+      const hours = parseFloat(formData.gamingHours);
+      if (!formData.gamingPlatform || !formData.gamingHours || isNaN(hours) || hours <= 0) {
+        return false;
+      }
+    }
+
+    if (formData.activity === "ai_generation") {
+      const requests = parseInt(formData.aiRequests);
+      if (!formData.aiType || !formData.aiRequests || isNaN(requests) || requests <= 0) {
+        return false;
+      }
+    }
+
     return true;
   };
 
-  const calculateFootprint = () => {
+  const calculateFootprint = async () => {
     setIsCalculating(true);
+    setApiError(null);
 
-    // Simulate calculation delay
-    setTimeout(() => {
-      let baseCO2 = 0;
+    try {
+      let result: CalculationResult;
 
       switch (formData.activity) {
-        case "driving": {
-          const miles = parseInt(formData.miles) || 0;
-          const modeMultipliers: Record<string, number> = {
-            Car: 0.21,
-            Bus: 0.089,
-            Taxi: 0.23,
-            Train: 0.041,
-            Bicycle: 0,
-            Motorbike: 0.12,
-          };
-          const fuelMultipliers: Record<string, number> = {
-            Petrol: 1.0,
-            Diesel: 1.1,
-            Electricity: 0.3,
-          };
-          baseCO2 =
-            miles *
-            (modeMultipliers[formData.transportMode] || 0.21) *
-            (fuelMultipliers[formData.vehicleType] || 1);
+        case "driving":
+          result = await calculateTransportEmissions({
+            transport_mode: formData.transportMode,
+            fuel_type: formData.vehicleType,
+            miles: parseFloat(formData.miles),
+          });
           break;
-        }
         case "gaming":
-          baseCO2 = 0.15 + Math.random() * 0.3; // 0.15 - 0.45 kg per session
+          result = await calculateGamingEmissions({
+            platform: formData.gamingPlatform,
+            hours: parseFloat(formData.gamingHours),
+          });
           break;
         case "ai_generation":
-          baseCO2 = 0.5 + Math.random() * 1.0; // 0.5 - 1.5 kg per session
+          result = await calculateAIEmissions({
+            ai_type: formData.aiType,
+            requests: parseInt(formData.aiRequests),
+          });
           break;
+        default:
+          throw new Error("Invalid activity type");
       }
 
-      // Location factor
-      const locationFactor =
-        formData.location === "London" ? 1.1 : formData.location === "Edinburgh" ? 0.9 : 1.0;
-
-      const finalCO2 = baseCO2 * locationFactor;
-      setCarbonResult(Math.round(finalCO2 * 100) / 100);
+      setApiResult(result);
+      setCarbonResult(result.calculation.co2_kg);
       setShowResults(true);
-      setIsCalculating(false);
 
-      // Scroll to results
       setTimeout(() => {
         document.getElementById("results")?.scrollIntoView({ behavior: "smooth" });
       }, 100);
-    }, 1500);
+    } catch (error) {
+      console.error("API Error:", error);
+      setApiError("Could not connect to the server. Using local calculation.");
+      // Fallback to local calculation
+      let baseCO2 = 0;
+      switch (formData.activity) {
+        case "driving": {
+          const miles = parseInt(formData.miles) || 0;
+          const modeMultipliers: Record<string, number> = { Car: 0.21, Bus: 0.089, Taxi: 0.23, Train: 0.041, Bicycle: 0, Motorbike: 0.12 };
+          const fuelMultipliers: Record<string, number> = { Petrol: 1.0, Diesel: 1.1, Electricity: 0.3, Hybrid: 0.5 };
+          baseCO2 = miles * (modeMultipliers[formData.transportMode] || 0.21) * (fuelMultipliers[formData.vehicleType] || 1);
+          break;
+        }
+        case "gaming":
+          baseCO2 = parseFloat(formData.gamingHours) * 0.15;
+          break;
+        case "ai_generation":
+          baseCO2 = parseInt(formData.aiRequests) * 0.02;
+          break;
+      }
+      const locationFactor = formData.location === "London" ? 1.1 : formData.location === "Edinburgh" ? 0.9 : 1.0;
+      setCarbonResult(Math.round(baseCO2 * locationFactor * 100) / 100);
+      setShowResults(true);
+    } finally {
+      setIsCalculating(false);
+    }
   };
 
   const showConditionalFields = formData.activity !== "";
@@ -324,7 +377,7 @@ const CalculatorSection = () => {
                       <div className="space-y-2 animate-fade-in-up opacity-0 stagger-6">
                         <Label htmlFor="vehicle" className="flex items-center gap-2">
                           <Fuel className="h-4 w-4 text-primary" />
-                          Vehicle Type
+                          Fuel Type
                         </Label>
                         <Select
                           value={formData.vehicleType}
@@ -341,6 +394,103 @@ const CalculatorSection = () => {
                             ))}
                           </SelectContent>
                         </Select>
+                      </div>
+                    </>
+                  )}
+
+                  {/* Gaming-specific fields */}
+                  {formData.activity === "gaming" && (
+                    <>
+                      <div className="space-y-2 animate-fade-in-up opacity-0 stagger-4">
+                        <Label htmlFor="platform" className="flex items-center gap-2">
+                          <Monitor className="h-4 w-4 text-primary" />
+                          Gaming Platform
+                        </Label>
+                        <Select
+                          value={formData.gamingPlatform}
+                          onValueChange={(v) => updateField("gamingPlatform", v)}
+                        >
+                          <SelectTrigger id="platform">
+                            <SelectValue placeholder="Select platform" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {gamingPlatforms.map((p) => (
+                              <SelectItem key={p.value} value={p.value}>
+                                {p.label}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div className="space-y-2 animate-fade-in-up opacity-0 stagger-5">
+                        <Label htmlFor="hours" className="flex items-center gap-2">
+                          <Clock className="h-4 w-4 text-primary" />
+                          Hours Played
+                        </Label>
+                        <div className="relative">
+                          <Input
+                            id="hours"
+                            type="number"
+                            min="0"
+                            step="0.5"
+                            placeholder="Enter hours"
+                            value={formData.gamingHours}
+                            onChange={(e) => updateField("gamingHours", e.target.value)}
+                            className="pr-14"
+                          />
+                          <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">
+                            hours
+                          </span>
+                        </div>
+                      </div>
+                    </>
+                  )}
+
+                  {/* AI Generation-specific fields */}
+                  {formData.activity === "ai_generation" && (
+                    <>
+                      <div className="space-y-2 animate-fade-in-up opacity-0 stagger-4">
+                        <Label htmlFor="aiType" className="flex items-center gap-2">
+                          <Bot className="h-4 w-4 text-primary" />
+                          AI Type
+                        </Label>
+                        <Select
+                          value={formData.aiType}
+                          onValueChange={(v) => updateField("aiType", v)}
+                        >
+                          <SelectTrigger id="aiType">
+                            <SelectValue placeholder="Select AI type" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {aiTypes.map((t) => (
+                              <SelectItem key={t.value} value={t.value}>
+                                {t.label}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div className="space-y-2 animate-fade-in-up opacity-0 stagger-5">
+                        <Label htmlFor="requests" className="flex items-center gap-2">
+                          <Calculator className="h-4 w-4 text-primary" />
+                          Number of Requests
+                        </Label>
+                        <div className="relative">
+                          <Input
+                            id="requests"
+                            type="number"
+                            min="1"
+                            placeholder="Enter requests"
+                            value={formData.aiRequests}
+                            onChange={(e) => updateField("aiRequests", e.target.value)}
+                            className="pr-20"
+                          />
+                          <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">
+                            requests
+                          </span>
+                        </div>
                       </div>
                     </>
                   )}
@@ -371,9 +521,20 @@ const CalculatorSection = () => {
             </div>
           </div>
 
+          {/* API Error Notice */}
+          {apiError && (
+            <div className="mt-4 p-4 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-200 rounded-lg text-sm">
+              ⚠️ {apiError}
+            </div>
+          )}
+
           {/* Results Section */}
           {showResults && (
-            <ResultsSection carbonValue={carbonResult} activity={formData.activity} />
+            <ResultsSection
+              carbonValue={carbonResult}
+              activity={formData.activity}
+              apiResult={apiResult}
+            />
           )}
         </div>
       </div>

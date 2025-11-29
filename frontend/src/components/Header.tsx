@@ -27,30 +27,23 @@ const Header = () => {
         </a>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-8">
-          <button
-            onClick={() => scrollToSection("hero")}
-            className="text-muted-foreground hover:text-foreground transition-colors"
-          >
+        <nav className="hidden md:flex items-center gap-6">
+          <button onClick={() => scrollToSection("hero")} className="text-muted-foreground hover:text-foreground transition-colors">
             Home
           </button>
-          <button
-            onClick={() => scrollToSection("calculate")}
-            className="text-muted-foreground hover:text-foreground transition-colors"
-          >
+          <button onClick={() => scrollToSection("calculate")} className="text-muted-foreground hover:text-foreground transition-colors">
             Calculate
           </button>
-          <button
-            onClick={() => scrollToSection("about")}
-            className="text-muted-foreground hover:text-foreground transition-colors"
-          >
+          <button onClick={() => scrollToSection("simulator")} className="text-muted-foreground hover:text-foreground transition-colors">
+            Simulator
+          </button>
+          <button onClick={() => scrollToSection("progress")} className="text-muted-foreground hover:text-foreground transition-colors">
+            Progress
+          </button>
+          <button onClick={() => scrollToSection("about")} className="text-muted-foreground hover:text-foreground transition-colors">
             About
           </button>
-          <Button
-            variant="default"
-            size="sm"
-            onClick={() => scrollToSection("calculate")}
-          >
+          <Button variant="default" size="sm" onClick={() => scrollToSection("calculate")}>
             Get Started
           </Button>
         </nav>
@@ -69,31 +62,12 @@ const Header = () => {
       {mobileMenuOpen && (
         <nav className="md:hidden bg-background border-b border-border animate-fade-in">
           <div className="container mx-auto px-4 py-4 flex flex-col gap-4">
-            <button
-              onClick={() => scrollToSection("hero")}
-              className="text-left py-2 text-muted-foreground hover:text-foreground transition-colors"
-            >
-              Home
-            </button>
-            <button
-              onClick={() => scrollToSection("calculate")}
-              className="text-left py-2 text-muted-foreground hover:text-foreground transition-colors"
-            >
-              Calculate
-            </button>
-            <button
-              onClick={() => scrollToSection("about")}
-              className="text-left py-2 text-muted-foreground hover:text-foreground transition-colors"
-            >
-              About
-            </button>
-            <Button
-              variant="default"
-              className="w-full"
-              onClick={() => scrollToSection("calculate")}
-            >
-              Get Started
-            </Button>
+            <button onClick={() => scrollToSection("hero")} className="text-left py-2 text-muted-foreground hover:text-foreground transition-colors">Home</button>
+            <button onClick={() => scrollToSection("calculate")} className="text-left py-2 text-muted-foreground hover:text-foreground transition-colors">Calculate</button>
+            <button onClick={() => scrollToSection("simulator")} className="text-left py-2 text-muted-foreground hover:text-foreground transition-colors">Simulator</button>
+            <button onClick={() => scrollToSection("progress")} className="text-left py-2 text-muted-foreground hover:text-foreground transition-colors">Progress</button>
+            <button onClick={() => scrollToSection("about")} className="text-left py-2 text-muted-foreground hover:text-foreground transition-colors">About</button>
+            <Button variant="default" className="w-full" onClick={() => scrollToSection("calculate")}>Get Started</Button>
           </div>
         </nav>
       )}
